@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<title>Fincan Kulp Tarayıcı</title>
+<style>
+body { font-family: Arial; padding: 15px; background: #f8f8f8; }
+button { width: 100%; padding: 15px; background: #007bff; color:white; border:none; border-radius:10px; font-size:18px; }
+#results { margin-top:20px; padding:10px; background:white; border-radius:10px; }
+</style>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('service-worker.js'); }
+async function scan(){
+ document.getElementById("results").innerHTML="Tarama yapılıyor...";
+ let r=await fetch("https://YOUR_BACKEND_URL/scan");
+ let d=await r.json();
+ document.getElementById("results").innerHTML=d.cup_handle.join("<br>");
+}
+</script>
+</head>
+<body>
+<h2>Fincan-Kulp Tarayıcı</h2>
+<button onclick="scan()">Taramayı Başlat</button>
+<div id="results">Sonuç bekleniyor...</div>
+</body>
+</html>
